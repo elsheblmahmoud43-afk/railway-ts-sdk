@@ -3,10 +3,25 @@
 # cooldown keeps brand-new releases out until they have had a week of exposure.
 version: 2
 updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: wednesday
+      time: "09:00"
+      timezone: Africa/Cairo
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "chore(deps)"
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+      day: wednesday
+      time: "09:00"
+      timezone: Africa/Cairo
     cooldown:
       default-days: 7
     groups:
